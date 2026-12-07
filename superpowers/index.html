@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>superpowers 설치 가이드 · @imdanimo</title>
+<meta name="description" content="클로드가 먼저 물어보게 만드는 무료 스킬 superpowers 설치 방법">
+<meta property="og:title" content="superpowers 설치 가이드 · @imdanimo">
+<meta property="og:description" content="클로드 코드에 명령 한 줄. 바로 만들지 않고 질문 → 계획 → 확인 순서로 일해요.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FCF0F2,#1d1418);--dot:light-dark(#f2d6dd,#2c1f25);--card:light-dark(#FCFCF0,#271d22);--ink:light-dark(#48303C,#f3e6ea);--soft:light-dark(#7a6170,#c3aab6);--lime:#C8F04B;--pink:light-dark(#F0CCD8,#5a3546);--mint:light-dark(#D8E4E4,#2f4444);--lav:light-dark(#E4D8F0,#3b3048);--butter:light-dark(#F0E4B4,#4a4128)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg) radial-gradient(var(--dot) 1.6px,transparent 1.7px) 0 0/18px 18px;color:var(--ink);font:17px/1.6 Pretendard,"Apple SD Gothic Neo",system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 60px}
+.tag{display:inline-block;background:#22301A;color:var(--lime);font-weight:800;font-size:14px;padding:3px 10px;border-radius:6px;margin-bottom:12px}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.12;letter-spacing:-.03em;font-weight:900;margin:0 0 12px;text-wrap:balance}
+h1 mark{background:var(--lime);color:#2B2B2B;padding:0 .15em;border-radius:6px}
+.lead{color:var(--soft);margin:0 0 26px}
+.win{background:var(--card);border:2.5px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--ink);overflow:hidden;margin:0 0 26px}
+.bar{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:2.5px solid var(--ink);background:var(--pink);font-weight:800;font-size:15px}
+.bar i{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);display:inline-block}
+.bar i:nth-child(2){background:var(--butter)}.bar i:nth-child(3){background:var(--mint)}
+.bar span{margin-left:6px}
+.mint .bar{background:var(--mint)}.lav .bar{background:var(--lav)}.butter .bar{background:var(--butter)}
+.bd{padding:16px 18px 18px}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}
+.n{background:var(--lime);color:#2B2B2B;border:2px solid var(--ink);border-radius:8px;padding:0 9px;font-weight:900;height:max-content}
+.steps strong{display:block;font-size:18px}
+.steps p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.cmd{display:flex;align-items:center;gap:8px;margin-top:8px;background:#2B2B2B;color:#FCFCF0;border-radius:10px;padding:10px 10px 10px 14px;font:600 15px/1.4 ui-monospace,Menlo,monospace}
+.cmd code{flex:1;overflow-wrap:anywhere}
+.cmd button{flex:0 0 auto;font:800 14px Pretendard,system-ui,sans-serif;color:#2B2B2B;background:var(--lime);border:2px solid #2B2B2B;border-radius:8px;padding:7px 12px;min-height:40px;cursor:pointer}
+.alt{margin-top:10px;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent);padding:9px 6px;text-align:left;vertical-align:top}
+th{font-weight:900}
+td b{white-space:nowrap}
+.say{display:grid;gap:12px}
+.say .it{border:2px solid var(--ink);border-radius:10px;background:var(--bg);padding:12px 14px}
+.say .it h3{margin:0 0 6px;font-size:16px}
+.say .it .cmd{margin:6px 0 8px}
+.say .it p{margin:0;font-size:15px;color:var(--soft)}
+ul.note{margin:0;padding-left:20px;display:grid;gap:6px}
+.foot{font-size:14px;color:var(--soft);text-align:center;margin-top:30px}
+a{color:inherit}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="tag">@imdanimo · 깃허브 무료 스킬</div>
+  <h1>클로드가 <mark>먼저 물어보게</mark> 만드는 superpowers</h1>
+  <p class="lead">깔면 클로드가 바로 만들지 않고 질문 → 계획 → 확인 순서로 일해요. 깃허브 별 33만 개가 넘는 무료(MIT) 스킬이에요. 클로드 코드에서 명령 한 줄이면 깔려요.</p>
+
+  <section class="win">
+    <div class="bar"><i></i><i></i><i></i><span>설치 3단계</span></div>
+    <div class="bd">
+      <ol class="steps">
+        <li><b class="n">1</b><div><strong>클로드 코드 열기</strong><p>클로드 데스크톱 앱의 Code 탭, 또는 터미널에서 <code>claude</code> 실행. 클로드 유료 요금제(Pro 이상)에서 쓸 수 있어요.</p></div></li>
+        <li><b class="n">2</b><div><strong>입력창에 한 줄 붙여 넣기</strong>
+          <div class="cmd"><code>/plugin install superpowers@claude-plugins-official</code><button type="button">복사</button></div>
+          <div class="alt">"찾을 수 없음"이 뜨면 아래 두 줄을 차례로 넣어요.</div>
+          <div class="cmd"><code>/plugin marketplace add obra/superpowers-marketplace</code><button type="button">복사</button></div>
+          <div class="cmd"><code>/plugin install superpowers@superpowers-marketplace</code><button type="button">복사</button></div>
+        </div></li>
+        <li><b class="n">3</b><div><strong>새 세션 열기</strong><p>설치 전에 열어 둔 대화에서는 안 켜져요. 새로 열면 그때부터 자동으로 켜져요. 확인하려면 "superpowers 켜져 있어?"라고 물어보세요.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="win lav">
+    <div class="bar"><i></i><i></i><i></i><span>이렇게 말해 보세요 · 평소 말에 한마디만 더하기</span></div>
+    <div class="bd say">
+      <div class="it"><h3>기획</h3><div class="cmd"><code>다음 달 팀 워크숍 계획 세워 줘. 브레인스토밍부터.</code><button type="button">복사</button></div><p>목적·인원·예산을 객관식으로 하나씩 묻고, 고른 안대로 계획서를 써요.</p></div>
+      <div class="it"><h3>보고서</h3><div class="cmd"><code>이 보고서 구조 다시 짜 줘. 바로 쓰지 말고 질문부터.</code><button type="button">복사</button></div><p>누가 읽는지, 무엇을 결정해야 하는지 묻고 목차안 2~3개를 비교해 추천해요.</p></div>
+      <div class="it"><h3>마무리 검사</h3><div class="cmd"><code>계획대로 했는지 끝내기 전에 확인해 줘.</code><button type="button">복사</button></div><p>계획서와 결과를 하나씩 맞춰 보고, 빠진 게 있으면 "다 됐어요" 전에 알려 줘요.</p></div>
+      <div class="it"><h3>실제 예 · 릴스 기획</h3><div class="cmd"><code>다음 주 릴스 3개 기획해 줘. 브레인스토밍부터.</code><button type="button">복사</button></div><p>목표(저장)와 주제(업무 흐름) 질문 두 개에 답했더니 릴스 3개 계획이 한 번에 나왔어요.</p></div>
+    </div>
+  </section>
+
+  <section class="win mint">
+    <div class="bar"><i></i><i></i><i></i><span>직장인이 자주 쓰는 스킬 5</span></div>
+    <div class="bd">
+      <table>
+        <tr><th>스킬</th><th>하는 일</th></tr>
+        <tr><td><b>brainstorming</b></td><td>바로 만들지 않고 먼저 묻고, 방법 2~3개를 비교해 골라요</td></tr>
+        <tr><td><b>writing-plans</b></td><td>정한 내용을 단계별 계획서로 써요</td></tr>
+        <tr><td><b>executing-plans</b></td><td>계획서대로 하나씩 진행하고 중간에 보고해요</td></tr>
+        <tr><td><b>dispatching-parallel-agents</b></td><td>서로 상관없는 일 여러 개를 동시에 나눠 맡겨요</td></tr>
+        <tr><td><b>verification-before-completion</b></td><td>"다 됐어요" 전에 진짜 됐는지 확인해요</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="win butter">
+    <div class="bar"><i></i><i></i><i></i><span>알아 두기</span></div>
+    <div class="bd">
+      <ul class="note">
+        <li>간단한 일엔 과해요. 기획·보고서처럼 큰 일에 쓰세요.</li>
+        <li>질문이 많으면 "질문 3개만"이라고 말하면 돼요.</li>
+        <li>스킬은 무료지만 단계가 늘어나는 만큼 클로드 사용량을 더 써요.</li>
+        <li>끄고 싶을 땐 입력창에 <code>/plugin</code> → superpowers → 끄기.</li>
+      </ul>
+    </div>
+  </section>
+
+  <p class="foot">설치 명령은 저장소 README 기준이에요. 출처: <a href="https://github.com/obra/superpowers">github.com/obra/superpowers</a><br>정리 @imdanimo · 2026년 12월</p>
+</main>
+<script>
+document.querySelectorAll('.cmd button').forEach(b=>b.addEventListener('click',()=>{
+  const t=b.previousElementSibling.textContent;
+  const ok=()=>{b.textContent='복사됨 ✓';setTimeout(()=>b.textContent='복사',1500)};
+  const fb=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()};
+  navigator.clipboard?navigator.clipboard.writeText(t).then(ok,fb):fb();
+}));
+</script>
+</body>
+</html>
