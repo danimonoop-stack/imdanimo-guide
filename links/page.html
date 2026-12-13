@@ -13,7 +13,7 @@
 body{background:#FCF0F2 radial-gradient(#f2d6dd 1.6px,transparent 1.7px) 0 0/18px 18px;color:var(--ink);font:16px/1.5 Pretendard,"Apple SD Gothic Neo",system-ui,sans-serif}
 .wrap{max-width:520px;margin:0 auto;padding:28px 16px 48px}
 .top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
-.av{width:56px;height:56px;border-radius:50%;background:var(--lime);color:var(--ink);border:2.5px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:22px}
+.av{width:56px;height:56px;flex:0 0 auto;object-fit:cover;border-radius:50%;background:var(--lime);color:var(--ink);border:2.5px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:22px}
 h1{font-size:20px;margin:0;font-weight:900}.top p{margin:0;color:#666;font-size:14px}
 .hero{display:block;text-decoration:none;color:var(--ink);background:var(--lime);border:2.5px solid var(--ink);box-shadow:5px 5px 0 var(--ink);border-radius:20px;padding:20px;margin-bottom:16px}
 .hero em{font-style:normal;font-weight:800;font-size:13px;background:var(--ink);color:var(--lime);padding:3px 9px;border-radius:999px}
@@ -38,7 +38,7 @@ h1{font-size:20px;margin:0;font-weight:900}.top p{margin:0;color:#666;font-size:
 .empty{display:none;text-align:center;color:#666;padding:18px 0}
 .top p.b0{color:var(--ink);font-weight:800}
 </style></head><body><div class="wrap">
-<div class="top"><div class="av">D</div><div><h1>다니모노 AI 서랍</h1><p class="b0">새로운 팁이 생길 때마다 서랍 맨 위 칸에 넣어 둘게요</p><p>복잡한 설명 빼고 바로 쓰는 AI만 모았어요</p></div></div>
+<div class="top"><img class="av" src="avatar.jpg" alt="다니모 프로필 사진" width="56" height="56"><div><h1>다니모노 AI 서랍</h1><p class="b0">새로운 팁이 생길 때마다 서랍 맨 위 칸에 넣어 둘게요</p><p>복잡한 설명 빼고 바로 쓰는 AI만 모았어요</p></div></div>
 <div class="search"><input id="q" type="search" placeholder="댓글 키워드로 찾기 (예: 듀엣, 스킬)" aria-label="키워드 검색"></div>
 <div class="chips"><button type="button" aria-pressed="false" data-chip="듀엣">듀엣</button><button type="button" aria-pressed="false" data-chip="뮤즈">뮤즈</button><button type="button" aria-pressed="false" data-chip="1편">1편</button><button type="button" aria-pressed="false" data-chip="유튜브">유튜브</button><button type="button" aria-pressed="false" data-chip="알아서">알아서</button></div>
 <a class="hero" data-kw="듀엣" href="https://claude.com/product/claude-duet" target="_blank" rel="noopener"><em>NEW · 키워드 '듀엣'</em>
