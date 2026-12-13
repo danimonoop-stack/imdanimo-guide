@@ -1,58 +1,16 @@
 <!DOCTYPE html>
-<html lang="ko"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light only">
-<title>@imdanimo 링크 모음</title>
-<meta name="description" content="릴스에서 말한 가이드·링크를 한곳에 모았어요">
-<meta property="og:title" content="@imdanimo 링크 모음">
-<meta property="og:description" content="릴스에서 말한 가이드·링크를 한곳에 모았어요">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
-<style>
-:root{--ink:#2B2B2B;--lime:#C8F04B;--card:#FCFCF0}
-*{box-sizing:border-box}html,body{margin:0}
-body{background:#FCF0F2 radial-gradient(#f2d6dd 1.6px,transparent 1.7px) 0 0/18px 18px;color:var(--ink);font:16px/1.5 Pretendard,"Apple SD Gothic Neo",system-ui,sans-serif}
-.wrap{max-width:520px;margin:0 auto;padding:28px 16px 48px}
-.top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
-.av{width:56px;height:56px;border-radius:50%;background:var(--lime);color:var(--ink);border:2.5px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:22px}
-h1{font-size:20px;margin:0;font-weight:900}.top p{margin:0;color:#666;font-size:14px}
-.hero{display:block;text-decoration:none;color:var(--ink);background:var(--lime);border:2.5px solid var(--ink);box-shadow:5px 5px 0 var(--ink);border-radius:20px;padding:20px;margin-bottom:16px}
-.hero em{font-style:normal;font-weight:800;font-size:13px;background:var(--ink);color:var(--lime);padding:3px 9px;border-radius:999px}
-.hero strong{display:block;font-size:26px;line-height:1.2;font-weight:900;letter-spacing:-.03em;margin:12px 0 6px}
-.hero p{margin:0 0 14px;font-size:15px}
-.hero b{display:inline-block;background:var(--ink);color:var(--lime);border-radius:12px;padding:10px 16px;font-weight:800}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.sm{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:16px;padding:14px;min-height:130px}
-.sm em{font-style:normal;align-self:flex-start;background:#22301A;color:var(--lime);padding:1px 8px;border-radius:6px;font-weight:800;font-size:12.5px}
-.sm strong{font-size:15.5px;line-height:1.3;font-weight:800}
-.sm small{color:#888;font-size:12.5px;margin-top:auto}
-.copy{font:800 13px Pretendard,system-ui;border:2px solid var(--ink);border-radius:10px;padding:7px 10px;min-height:36px;background:#F0CCD8;color:var(--ink);cursor:pointer;align-self:flex-start}
-.foot{text-align:center;color:#888;font-size:13px;margin-top:22px}
-.search{position:relative;margin:0 0 16px}
-.search input{width:100%;font:700 16px Pretendard,system-ui;padding:14px 16px 14px 44px;border:2.5px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
-.search input:focus{outline:3px solid var(--lime);outline-offset:2px}
-.search input::placeholder{color:#999}
-.search:before{content:"🔍";position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:17px}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:-6px 0 16px}
-.chips button{font:800 13px Pretendard,system-ui;color:var(--ink);background:#fff;border:2px solid var(--ink);min-height:36px;border-radius:999px;padding:6px 11px;cursor:pointer}
-.chips button[aria-pressed="true"]{background:var(--lime)}
-.empty{display:none;text-align:center;color:#666;padding:18px 0}
-.top p.b0{color:var(--ink);font-weight:800}
-</style></head><body><div class="wrap">
-<div class="top"><div class="av">D</div><div><h1>다니모노 AI 서랍</h1><p class="b0">새로운 팁이 생길 때마다 서랍 맨 위 칸에 넣어 둘게요</p><p>복잡한 설명 빼고 바로 쓰는 AI만 모았어요</p></div></div>
-<div class="search"><input id="q" type="search" placeholder="댓글 키워드로 찾기 (예: 듀엣, 스킬)" aria-label="키워드 검색"></div>
-<div class="chips"><button type="button" aria-pressed="false" data-chip="듀엣">듀엣</button><button type="button" aria-pressed="false" data-chip="뮤즈">뮤즈</button><button type="button" aria-pressed="false" data-chip="1편">1편</button><button type="button" aria-pressed="false" data-chip="유튜브">유튜브</button><button type="button" aria-pressed="false" data-chip="알아서">알아서</button></div>
-<a class="hero" data-kw="듀엣" href="https://claude.com/product/claude-duet" target="_blank" rel="noopener"><em>NEW · 키워드 '듀엣'</em>
-<strong>클로드 듀엣 설치 링크</strong><p>폰·맥에 클로드 듀엣 까는 공식 페이지</p><b>바로 열기 →</b></a><div class="grid"><a class="sm" data-kw="뮤즈" href="https://muse.ai/join" target="_blank" rel="noopener"><em>'뮤즈'</em><strong>메타 뮤즈 가입 + 추천 코드</strong><button class="copy" data-copy="PXITGN">코드 PXITGN 복사</button><small>12/10</small></a><a class="sm" data-kw="1편" href="https://danimonoop-stack.github.io/imdanimo-guide/claude-skill/"><em>'1편'</em><strong>클로드 스킬 만드는 법</strong><small>12/09</small></a><a class="sm" data-kw="유튜브" href="https://danimonoop-stack.github.io/imdanimo-guide/claude-video/"><em>'유튜브'</em><strong>클로드한테 영상 보여 주는 법</strong><small>12/08</small></a><a class="sm" data-kw="알아서" href="https://danimonoop-stack.github.io/imdanimo-guide/superpowers/"><em>'알아서'</em><strong>superpowers 설치 가이드</strong><small>12/07</small></a></div><p class="empty" id="empty">찾는 링크가 없어요. 다른 말로 찾아보세요</p>
-<p class="foot">새 가이드가 맨 위 큰 칸에 올라와요</p>
-</div><script>
-document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',e=>{
- e.preventDefault();e.stopPropagation();const c=b.dataset.copy;
- (navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).catch(()=>{const t=document.createElement('textarea');t.value=c;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();})
- .finally(()=>{const o=b.textContent;b.textContent='복사됨!';setTimeout(()=>b.textContent=o,1400)});
-}));
-const q=document.getElementById('q');
-const norm=t=>(t||'').toLowerCase().replace(/\s+/g,'');
-function run(){const v=norm(q.value);let n=0;document.querySelectorAll('[data-kw]').forEach(el=>{const hit=!v||norm(el.dataset.kw+el.textContent).includes(v);el.style.display=hit?'':'none';if(hit)n++});const em=document.getElementById('empty');if(em)em.style.display=n?'none':'block';}
-if(q){q.addEventListener('input',run);const k=new URLSearchParams(location.search).get('k');if(k){q.value=k;run();}}
-document.querySelectorAll('[data-chip]').forEach(b=>b.addEventListener('click',()=>{q.value=q.value===b.dataset.chip?'':b.dataset.chip;run();document.querySelectorAll('[data-chip]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.chip===q.value));}));
+<title>다니모노 AI 서랍</title>
+<meta name="description" content="복잡한 설명 빼고 바로 쓰는 AI만 모았어요">
+<meta property="og:title" content="다니모노 AI 서랍">
+<meta property="og:description" content="새로운 팁이 생길 때마다 서랍 맨 위 칸에 넣어 둘게요">
+<style>body{margin:0;background:#FCF0F2;font:16px/1.5 "Apple SD Gothic Neo",system-ui,sans-serif;color:#2B2B2B;display:grid;place-items:center;min-height:100vh}a{color:#2B2B2B;font-weight:800}</style>
+</head><body><p id="m">서랍 여는 중…</p>
+<noscript><p><a href="page.html">링크 모음 열기</a></p></noscript>
+<script>
+// 늘 최신 page.html 을 받아 와서 보여 줌(깃허브 10분 캐시 피하기)
+fetch('page.html?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()})
+.then(h=>{document.open();document.write(h+'<script>history.replaceState(null,"",location.pathname+location.search+location.hash)<\/script>');document.close();})
+.catch(()=>{location.replace('page.html?t='+Date.now())});
 </script></body></html>
