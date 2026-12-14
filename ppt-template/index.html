@@ -126,9 +126,8 @@ footer{text-align:center;font-size:13px}
   <div class="in">
     <div class="row" style="margin-top:0">
       <a class="btn" id="dlHtml" href="#">템플릿 받기 (.html)</a>
-      <a class="btn alt" id="dlPptx" href="#">PPT 받기</a>
     </div>
-    <p class="note" style="margin-top:10px">파일 이름: <b id="dlName">다니모노단_ppt템플릿_흰네이비.html</b> · 파일 하나예요. 안에 다니모노 단의 PPT 지침서가 들어 있어서, 내 자료와 같이 AI에 올리기만 하면 돼요. PPT 파일은 파워포인트·키노트에서 직접 고칠 때 쓰세요.</p>
+    <p class="note" style="margin-top:10px">파일 이름: <b id="dlName">다니모노단_ppt템플릿_흰네이비.html</b> · 파일 하나예요. 안에 다니모노 단의 PPT 지침서가 들어 있어서, 내 자료와 같이 AI에 올리기만 하면 돼요.</p>
   </div>
 </section>
 
@@ -199,7 +198,7 @@ function show(id){
  $('#deck').innerHTML=P.map(([n,c])=>`<figure><img src="img7/${id}_${n}.jpg" alt="${t.name} ${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
  $('#deck').scrollTo({left:0});
  $('#heroImg').src=`img7/${id}_05.jpg`;
- $('#dlPptx').textContent=`PPT 받기 · ${t.name}`;$('#dlName').textContent=`다니모노단_ppt템플릿_${KN[id]}.html`;$('#dlHtml').href=`files/danimono_ppt_${id}.html`;$('#dlHtml').download=`다니모노단_ppt템플릿_${KN[id]}.html`;$('#dlPptx').href=`files/danimono_ppt_${id}.pptx`;$('#dlPptx').download=`다니모노단_ppt템플릿_${KN[id]}.pptx`;
+ $('#dlName').textContent=`다니모노단_ppt템플릿_${KN[id]}.html`;$('#dlHtml').href=`files/danimono_ppt_${id}.html`;$('#dlHtml').download=`다니모노단_ppt템플릿_${KN[id]}.html`;
 }
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('.sw');if(b)show(b.dataset.id)});
 const step=d=>{const f=$('#deck').querySelector('figure');if(f)$('#deck').scrollBy({left:d*(f.offsetWidth+12),behavior:'smooth'})};
