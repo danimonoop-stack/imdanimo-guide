@@ -1351,7 +1351,7 @@ else{
   let cur=Math.max(0,Math.min(total-1,fromHash()));
   const stage=document.getElementById('stage');
   const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`;};
-  const show=()=>{slides.forEach((s,i)=>s.classList.toggle('on',i===cur));motionStart=performance.now();history.replaceState(null,'','#p'+(cur+1));};
+  const show=()=>{slides.forEach((s,i)=>s.classList.toggle('on',i===cur));motionStart=performance.now();try{history.replaceState(null,'','#p'+(cur+1));}catch(e){}};
   const go=n=>{cur=Math.max(0,Math.min(total-1,n));show();};
   addEventListener('resize',fit);
   addEventListener('hashchange',()=>go(fromHash()));
