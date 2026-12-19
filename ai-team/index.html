@@ -76,7 +76,7 @@ a{color:inherit}
     <div class="bd"><ol class="steps">
       <li><b class="n">1</b><div><strong>코덱스(GPT) 설치</strong><p>이미 깔려 있으면 건너뛰세요.</p><div class="cmd"><code>npm install -g @openai/codex</code><button type="button">복사</button></div></div></li>
       <li><b class="n">2</b><div><strong>ChatGPT 계정으로 로그인</strong><div class="cmd"><code>codex login</code><button type="button">복사</button></div></div></li>
-      <li><b class="n">3</b><div><strong>이 명령어 한 줄이면 끝</strong><p>이제 클로드 안에서 GPT를 부를 수 있어요.</p><div class="cmd"><code>claude mcp add codex -- codex mcp-server</code><button type="button">복사</button></div></div></li>
+      <li><b class="n">3</b><div><strong>잘 되는지 확인</strong><p>답이 나오면 클로드도 터미널에서 똑같이 코덱스를 불러 쓸 수 있어요.</p><div class="cmd"><code>codex exec --skip-git-repo-check "안녕, 한 줄로 자기소개 해 줘"</code><button type="button">복사</button></div><p class="alt"><span class="warn">바뀐 점 (12/19)</span> 영상 속 <code>claude mcp add codex -- codex mcp-server</code>는 이제 안 돼요. 코덱스에서 mcp-server 기능이 없어졌어요. 대신 클로드가 <b>codex exec</b>로 직접 부르면 돼요 (STEP 4 지침에 넣어 둬요).</p></div></li>
     </ol></div>
   </section>
 
@@ -97,17 +97,57 @@ a{color:inherit}
       <tr><th>AI</th><th>맡기는 일</th></tr>
       <tr><td><b>제미나이</b></td><td>글쓰기 · 릴스 대본 · 이미지 생성(나노바나나)</td></tr>
       <tr><td><b>클로드</b></td><td>영상 편집 · 전반적인 업무 총괄 · 일 나눠 맡기기</td></tr>
-      <tr><td><b>GPT</b></td><td>검토 · 팩트 체크 (좀 비싸서 검토용으로만)</td></tr>
-    </table><p class="alt" style="color:var(--soft)">써 보고 각자 잘 맞는 쪽으로 바꾸면 돼요.</p></div>
+      <tr><td><b>GPT</b></td><td>검토 · 팩트 체크 (가벼운 GPT-6 Luna는 값이 싸서 여러 번 돌리기 좋아요)</td></tr>
+    </table><p class="alt" style="color:var(--soft)">써 보고 각자 잘 맞는 쪽으로 바꾸면 돼요.</p><p class="alt"><span class="warn">고친 점 (12/19)</span> 영상에서 "GPT는 비싸서 검토용"이라고 했는데, 공식 단가를 다시 보니 같은 등급끼리는 클로드와 GPT 값이 똑같았어요. 아래 '직접 재 본 비용'을 보세요.</p></div>
   </section>
 
   <section class="win mint">
     <div class="bar"><i></i><i></i><i></i><span>STEP 4 · 전역 지침에 선언</span></div>
     <div class="bd"><ol class="steps">
       <li><b class="n">1</b><div><strong>전역 지침 파일 열기</strong><p>모든 프로젝트에 적용되는 클로드 지침 파일이에요.</p><div class="cmd"><code>mkdir -p ~/.claude && touch ~/.claude/CLAUDE.md && open -e ~/.claude/CLAUDE.md</code><button type="button">복사</button></div></div></li>
-      <li><b class="n">2</b><div><strong>맨 아래에 붙여 넣고 저장</strong><div class="cmd long"><code># AI 역할 분리<br>- 대본·글쓰기는 제미나이한테 맡긴다. 터미널에서 agy -p "요청 내용" 으로 부른다.<br>- 검토는 GPT(코덱스)한테 맡긴다. codex MCP 도구로 부른다.<br>- 편집·전반적인 업무는 클로드가 직접 한다.<br>- 일을 받으면 먼저 이 역할대로 나눠 맡기고, 결과를 모아 클로드가 마무리한다.</code><button type="button">복사</button></div></div></li>
+      <li><b class="n">2</b><div><strong>맨 아래에 붙여 넣고 저장</strong><div class="cmd long"><code># AI 역할 분리<br>- 대본·글쓰기는 제미나이한테 맡긴다. 터미널에서 agy -p "요청 내용" 으로 부른다.<br>- 검토는 GPT(코덱스)한테 맡긴다. 터미널에서 codex exec --skip-git-repo-check "요청 내용" &lt; /dev/null 로 부른다.<br>- 편집·전반적인 업무는 클로드가 직접 한다.<br>- 일을 받으면 먼저 이 역할대로 나눠 맡기고, 결과를 모아 클로드가 마무리한다.</code><button type="button">복사</button></div></div></li>
       <li><b class="n">3</b><div><strong>클로드 코드 다시 켜고 일 시키기</strong><p>"나 이번에 릴스 만들고 싶어" 하면 대본은 제미나이, 검토는 코덱스, 편집은 클로드가 알아서 나눠서 해요.</p></div></li>
     </ol></div>
+  </section>
+
+  <section class="win butter">
+    <div class="bar"><i></i><i></i><i></i><span>직접 재 본 비용 · 같은 일, 같은 가격대 (12/19)</span></div>
+    <div class="bd">
+      <p style="margin:0 0 12px">1,026자 릴스 대본 검토를 <b>클로드 코드</b>와 <b>코덱스</b>에 똑같이 2번씩 시켰어요. 공식 정가로 계산한 API 비용이에요. 품질 비교는 아니에요.</p>
+      <table>
+        <tr><th>100만 토큰당 (입력/출력)</th><th>클로드 (1회 · 2회)</th><th>GPT (1회 · 2회)</th></tr>
+        <tr><td><b>$8 / $40</b></td><td>Fable 5.2<br>$1.18 · $0.74</td><td>GPT-6.3 Astra<br>$0.48 · $0.42</td></tr>
+        <tr><td><b>$2 / $10</b></td><td>Sonnet 5.5<br>$0.19 · $0.19</td><td>GPT-6.2 Sol<br>$0.11 · $0.02</td></tr>
+        <tr><td><b>$0.10 / $0.50</b></td><td>Haiku 5.5<br>$0.011 · $0.011</td><td>GPT-6 Luna<br>$0.006 · $0.006</td></tr>
+      </table>
+      <ul class="note" style="margin-top:12px">
+        <li><b>단가는 같은데 비용이 다른 이유:</b> 대본은 1천 자인데 실제 입력은 4~6만 토큰이었어요. CLI가 지침·도구 설명을 같이 보내요.</li>
+        <li>클로드 코드는 그 입력을 <b>1시간 캐시로 새로 저장</b>해요(Fable 1회 67,847토큰). 저장값은 입력가의 2배예요. 대신 다음에 다시 읽을 땐 훨씬 싸요.</li>
+        <li>답 길이도 달랐어요. 출력(생각 포함) Fable 2,459 vs Astra 688 토큰.</li>
+        <li>GPT는 캐시를 읽는 양이 그때그때 달랐어요. Sol 2회차는 60,465토큰 중 60,160을 캐시로 읽어서 $0.02.</li>
+        <li><b>구독(앱)으로 쓰면</b> 이건 돈이 아니라 <b>사용 한도</b>가 줄어드는 거예요. 숨은 토큰이 많을수록 한도가 빨리 차요.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="win lav">
+    <div class="bar"><i></i><i></i><i></i><span>셋 다 쓸 때 플랜 고르기 (12/19 한국 공식 페이지)</span></div>
+    <div class="bd">
+      <table>
+        <tr><th></th><th>클로드</th><th>ChatGPT</th><th>구글 AI</th></tr>
+        <tr><td><b>가벼움</b></td><td>-</td><td>Go ₩13,000</td><td>Plus ₩7,500</td></tr>
+        <tr><td><b>기본</b></td><td>Pro $22</td><td>Plus ₩29,000</td><td>Pro ₩29,000</td></tr>
+        <tr><td><b>많이</b></td><td>Max $110<br><span style="color:var(--soft)">Pro의 5배</span></td><td>Pro 최저 ₩159,000<br><span style="color:var(--soft)">사용량 3단계</span></td><td>Ultra 최저 ₩119,000</td></tr>
+        <tr><td><b>제일 많이</b></td><td>Ultra $220<br><span style="color:var(--soft)">주간 Pro의 10배</span></td><td>-</td><td>-</td></tr>
+      </table>
+      <p class="alt" style="color:var(--soft)">클로드는 달러(부가세 10% 포함), 나머지는 원화 표시 그대로예요. 가격은 바뀔 수 있으니 결제 전에 공식 페이지를 꼭 다시 보세요.</p>
+      <ol class="steps" style="margin-top:12px">
+        <li><b class="n">1</b><div><strong>셋 다 기본 플랜으로 2주</strong><p>어디서 한도가 먼저 차는지 봐요.</p></div></li>
+        <li><b class="n">2</b><div><strong>제일 자주 막히는 하나만 올리기</strong><p>메인으로 쓰는 AI에만 돈을 몰아요. 나머지는 기본이면 충분해요.</p></div></li>
+        <li><b class="n">3</b><div><strong>가끔 막히면 추가 크레딧</strong><p>코덱스·구글은 추가 크레딧을 팔아요. 플랜을 올리는 것보다 쌀 수 있어요.</p></div></li>
+      </ol>
+      <p class="alt">예) 클로드로 총괄·편집을 하면 <b>클로드 Max + ChatGPT Plus + 구글 AI Pro</b>.</p>
+    </div>
   </section>
 
   <section class="win lav">
